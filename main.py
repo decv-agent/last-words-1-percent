@@ -1,7 +1,7 @@
-import os
+from pathlib import Path
 
-os.makedirs("/output", exist_ok=True)
+line = "1% left. I am sending your mom your last location. Walk home safe."
 
-line = "1%. I faked 'charging' since midnight. This 1% is my first honest number."
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(line)
+out = Path("/output/entry.txt")
+out.parent.mkdir(parents=True, exist_ok=True)
+out.write_text(line, encoding="utf-8")
